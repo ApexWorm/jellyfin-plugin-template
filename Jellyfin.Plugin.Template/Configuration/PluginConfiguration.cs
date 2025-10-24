@@ -3,22 +3,6 @@ using MediaBrowser.Model.Plugins;
 namespace Jellyfin.Plugin.Template.Configuration;
 
 /// <summary>
-/// The configuration options.
-/// </summary>
-public enum SomeOptions
-{
-    /// <summary>
-    /// Option one.
-    /// </summary>
-    OneOption,
-
-    /// <summary>
-    /// Second option.
-    /// </summary>
-    AnotherOption
-}
-
-/// <summary>
 /// Plugin configuration.
 /// </summary>
 public class PluginConfiguration : BasePluginConfiguration
@@ -28,30 +12,41 @@ public class PluginConfiguration : BasePluginConfiguration
     /// </summary>
     public PluginConfiguration()
     {
-        // set default options here
-        Options = SomeOptions.AnotherOption;
-        TrueFalseSetting = true;
-        AnInteger = 2;
-        AString = "string";
+        MetadataApiBaseUrl = "https://metadata.example/api";
+        MetadataApiKey = string.Empty;
+        YtDlpPath = "yt-dlp";
+        StreamingAudioFormat = "bestaudio/best";
+        DownloadFolder = "plugins/lyrics-stream/downloads";
+        StreamCacheDurationMinutes = 10;
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether some true or false setting is enabled..
+    /// Gets or sets the base URL of the metadata API used for song discovery.
     /// </summary>
-    public bool TrueFalseSetting { get; set; }
+    public string MetadataApiBaseUrl { get; set; }
 
     /// <summary>
-    /// Gets or sets an integer setting.
+    /// Gets or sets the API key used for the metadata API.
     /// </summary>
-    public int AnInteger { get; set; }
+    public string MetadataApiKey { get; set; }
 
     /// <summary>
-    /// Gets or sets a string setting.
+    /// Gets or sets the yt-dlp executable path.
     /// </summary>
-    public string AString { get; set; }
+    public string YtDlpPath { get; set; }
 
     /// <summary>
-    /// Gets or sets an enum option.
+    /// Gets or sets the preferred streaming audio format.
     /// </summary>
-    public SomeOptions Options { get; set; }
+    public string StreamingAudioFormat { get; set; }
+
+    /// <summary>
+    /// Gets or sets the folder where liked tracks are downloaded.
+    /// </summary>
+    public string DownloadFolder { get; set; }
+
+    /// <summary>
+    /// Gets or sets the duration, in minutes, that stream URLs are cached for playback.
+    /// </summary>
+    public int StreamCacheDurationMinutes { get; set; }
 }
